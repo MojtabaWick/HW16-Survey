@@ -96,7 +96,7 @@ void AdminMenu(User user)
                             foreach (var o in q.Options)
                             {
                                 Console.WriteLine($"    - {o.Text} ({o.VoteCount} votes) " +
-                                    $"{(s.VotesCount == 0 ? 0 : (o.VoteCount * 100 / q.QVotesCount))}%");
+                                    $"{(q.QVotesCount == 0 ? 0 : (o.VoteCount * 100 / q.QVotesCount))}%");
                             }
 
                         }
