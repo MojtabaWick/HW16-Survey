@@ -85,7 +85,7 @@ void AdminMenu(User user)
                     var all = surveyService.GetAllSurveys();
                     foreach (var s in all)
                     {
-                        Console.WriteLine($"\nSurvey {s.Id}: {s.Title} (by {s.CreatorUsername} ({s.VotesCount} Votes)");
+                        Console.WriteLine($"\nSurvey {s.Id}: {s.Title} (by {s.CreatorUsername})({s.VotesCount} Users Voted)");
                         foreach (var q in s.Questions)
                         {
                             Console.WriteLine($"  Q: {q.Text}");

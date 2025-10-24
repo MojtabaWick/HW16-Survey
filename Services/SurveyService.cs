@@ -41,12 +41,25 @@ namespace HW16.Services
 
             foreach (var s in surveys)
             {
+                int userVotesCount = 0;
+                for (var i = 0; i < s.Votes.Count-1; i++)
+                {
+                    var v = s.Votes[i];
+                    if (v.UserId == s.Votes[i + 1].UserId)
+                    {
+                        continue;
+                    }
+                    else
+                    {
+                        userVotesCount++;
+                    }
+                }
                 var dto = new SurveyDto
                 {
                     Id = s.Id,
                     Title = s.Title,
                     CreatorUsername = s.CreatorUser.Username,
-                    VotesCount = s.Votes.Count,
+                    VotesCount = userVotesCount,
                 };
 
                 foreach (var q in s.Questions)
@@ -54,6 +67,7 @@ namespace HW16.Services
                     var qDto = new QuestionDto { Id = q.Id, Text = q.Text , QVotesCount = q.Votes.Count };
                     foreach (var o in q.Options)
                     {
+                       
                         qDto.Options.Add(new OptionDto
                         {
                             Id = o.Id,
