@@ -26,19 +26,10 @@ namespace HW16.Infrastructure.DataAccess.Repositories
 
             foreach (var s in surveys)
             {
-                int userVotesCount = 0;
-                for (var i = 0; i < s.Votes.Count - 1; i++)
-                {
-                    var v = s.Votes[i];
-                    if (v.UserId == s.Votes[i + 1].UserId)
-                    {
-                        continue;
-                    }
-                    else
-                    {
-                        userVotesCount++;
-                    }
-                }
+                int userVotesCount = s.Votes
+                    .GroupBy(v => v.UserId)
+                    .Count();
+
                 var dto = new SurveyDto
                 {
                     Id = s.Id,
