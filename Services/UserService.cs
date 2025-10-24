@@ -7,11 +7,13 @@ namespace HW16.Services
     {
         private readonly UserRepository _repo = new();
 
-        public User? Login(string username, string password)
+        public User Login(string username, string password)
         {
             var user = _repo.GetByUsername(username);
             if (user == null || user.Password != password)
-                return null;
+            {
+                throw new Exception("username or password is wrong.");
+            }
             return user;
         }
     }

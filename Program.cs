@@ -19,10 +19,6 @@ void Main()
         var password = Console.ReadLine();
 
         var user = userService.Login(username, password);
-        if (user == null)
-        {
-            throw new Exception("user not found.");
-        }
 
         if (user.Role == RoleEnum.Admin)
             AdminMenu(user);
