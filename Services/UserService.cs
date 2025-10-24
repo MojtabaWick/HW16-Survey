@@ -14,10 +14,5 @@ namespace HW16.Services
                 return null;
             return user;
         }
-
-        public List<User> GetAllUsers()
-        {
-            return _repo.GetAll();
-        }
     }
 }

@@ -13,16 +13,6 @@ namespace HW16.Infrastructure.DataAccess.Repositories
             return _db.Users.FirstOrDefault(u => u.Username == username);
         }
 
-        public User GetById(int id)
-        {
-            var user = _db.Users.Find(id);
-            if (user == null)
-            {
-                throw new Exception("user not found.");
-            }
-            return user;
-        }
-
         public List<User> GetAll()
         {
             return _db.Users.ToList();

@@ -13,11 +13,6 @@ namespace HW16.Infrastructure.DataAccess.Repositories
             _db.SaveChanges();
         }
 
-        public List<Vote> GetVotesBySurvey(int surveyId)
-        {
-            return _db.Votes.Where(v => v.SurveyId == surveyId).ToList();
-        }
-
         public bool HasUserVoted(int userId, int surveyId)
         {
             return _db.Votes.Any(v => v.UserId == userId && v.SurveyId == surveyId);

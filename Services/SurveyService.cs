@@ -34,7 +34,7 @@ namespace HW16.Services
             _repo.Save();
         }
 
-        public List<SurveyDto> GetAllSurveys()
+        public List<SurveyDto>  GetAllSurveys()
         {
             var surveys = _repo.GetAll();
             var dtos = new List<SurveyDto>();
@@ -45,19 +45,20 @@ namespace HW16.Services
                 {
                     Id = s.Id,
                     Title = s.Title,
-                    CreatorUsername = s.CreatorUser.Username
+                    CreatorUsername = s.CreatorUser.Username,
+                    VotesCount = s.Votes.Count,
                 };
 
                 foreach (var q in s.Questions)
                 {
-                    var qDto = new QuestionDto { Id = q.Id, Text = q.Text };
+                    var qDto = new QuestionDto { Id = q.Id, Text = q.Text , QVotesCount = q.Votes.Count };
                     foreach (var o in q.Options)
                     {
                         qDto.Options.Add(new OptionDto
                         {
                             Id = o.Id,
                             Text = o.Text,
-                            VoteCount = o.Votes.Count
+                            VoteCount = o.Votes.Count,
                         });
                     }
                     dto.Questions.Add(qDto);

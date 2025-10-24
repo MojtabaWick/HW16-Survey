@@ -70,7 +70,9 @@ void AdminMenu(User user)
                 case "2":
                     var surveys = surveyService.GetAllSurveys();
                     foreach (var s in surveys)
+                    {
                         Console.WriteLine($"{s.Id}. {s.Title}");
+                    }
 
                     Console.Write("Select survey id: ");
                     int sId = int.Parse(Console.ReadLine());
@@ -87,12 +89,16 @@ void AdminMenu(User user)
                     var all = surveyService.GetAllSurveys();
                     foreach (var s in all)
                     {
-                        Console.WriteLine($"\nSurvey {s.Id}: {s.Title} (by {s.CreatorUsername})");
+                        Console.WriteLine($"\nSurvey {s.Id}: {s.Title} (by {s.CreatorUsername} ({s.VotesCount} Votes)");
                         foreach (var q in s.Questions)
                         {
                             Console.WriteLine($"  Q: {q.Text}");
                             foreach (var o in q.Options)
-                                Console.WriteLine($"    - {o.Text} ({o.VoteCount} votes)");
+                            {
+                                Console.WriteLine($"    - {o.Text} ({o.VoteCount} votes) " +
+                                    $"{(s.VotesCount == 0 ? 0 : (o.VoteCount * 100 / q.QVotesCount))}%");
+                            }
+
                         }
                     }
                     Console.ReadKey();
@@ -142,7 +148,9 @@ void UserMenu(User user)
                 case "1":
                     var all = surveyService.GetAllSurveys();
                     foreach (var s in all)
+                    {
                         Console.WriteLine($"{s.Id}. {s.Title}");
+                    }
                     Console.ReadKey();
                     break;
 
@@ -162,8 +170,9 @@ void UserMenu(User user)
                     {
                         Console.WriteLine($"\nQ: {q.Text}");
                         foreach (var o in q.Options)
+                        {
                             Console.WriteLine($"{o.Id}. {o.Text}");
-
+                        }
                         Console.Write("Your option id: ");
                         int oid = int.Parse(Console.ReadLine());
                         voteService.AddVote(user.Id, survey.Id, q.Id, oid);
