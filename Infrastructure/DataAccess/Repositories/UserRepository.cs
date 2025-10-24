@@ -13,9 +13,5 @@ namespace HW16.Infrastructure.DataAccess.Repositories
             return _db.Users.FirstOrDefault(u => u.Username == username);
         }
 
-        public List<User> GetAll()
-        {
-            return _db.Users.ToList();
-        }
     }
 }
